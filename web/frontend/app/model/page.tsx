@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { TrackedLink } from "@/components/TrackedLink";
 import info from "@/data/model-info.json";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Model info",
+export const metadata: Metadata = pageMeta({
+  path: "/model",
+  title: "Model info | Kopi Sentiment IDSS",
   description:
     "How the deployed Logistic Regression with SMOTE model was chosen: 6 classifiers, 5 experimental conditions, 20 model-condition results.",
-};
+  image: "model.png",
+  imageAlt: "Kopi Sentiment IDSS model info: 92.9% accuracy, weighted F1 0.926",
+});
 
 const pct = (v: number | null) => (v == null ? "—" : `${(v * 100).toFixed(1)}%`);
 const f3 = (v: number | null) => (v == null ? "—" : v.toFixed(3));

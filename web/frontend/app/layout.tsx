@@ -5,6 +5,8 @@ import { Fraunces, Inter } from "next/font/google";
 import { Tabs } from "@/components/Tabs";
 import { TrackedLink } from "@/components/TrackedLink";
 import info from "@/data/model-info.json";
+import { HOME_DESCRIPTION } from "@/lib/home";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -17,16 +19,16 @@ const GTM_ID =
   process.env.NEXT_PUBLIC_GTM_ID || (process.env.VERCEL_ENV === "production" ? "GTM-MKG27HR8" : undefined);
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://idss.nabil-takiyuddin.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Kopi Sentiment IDSS | Nabil Takiyuddin",
     template: "%s | Kopi Sentiment IDSS",
   },
-  description:
-    "Classify customer review sentiment for kopi F&B SMEs and get an at-a-glance action recommendation. Logistic Regression with SMOTE, from Nabil Takiyuddin's Master's dissertation.",
-  openGraph: { type: "website", siteName: "Kopi Sentiment IDSS", locale: "en_MY" },
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: "Nabil Takiyuddin", url: "https://nabil-takiyuddin.dev" }],
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_MY" },
 };
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
